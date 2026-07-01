@@ -1,0 +1,58 @@
+{
+  "name": "visionask",
+  "version": "0.1.0",
+  "description": "MCP server that delegates image understanding to OpenAI-compatible vision models",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunhill666/VisionAsk.git"
+  },
+  "homepage": "https://github.com/Sunhill666/VisionAsk#readme",
+  "bugs": {
+    "url": "https://github.com/Sunhill666/VisionAsk/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "visionask": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "dev": "tsx src/cli.ts",
+    "visionask": "tsx src/cli.ts"
+  },
+  "keywords": [
+    "mcp",
+    "vision",
+    "openai",
+    "llm"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "commander": "^15.0.0",
+    "mime-types": "^3.0.2",
+    "openai": "^6.45.0",
+    "smol-toml": "^1.7.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
